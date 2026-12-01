@@ -23,6 +23,11 @@ restages them.
 `pre-push` runs the whole-tree checks in check mode: shellcheck, actionlint, bats,
 prettier, markdownlint, Vale and the grammar check. CI runs the same checks.
 
+`scripts/vale.sh` runs Vale under Docker from a
+[container image](https://github.com/alrayyes/vale) that carries its style
+packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
+Dependabot bumps it there.
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/), enforced by

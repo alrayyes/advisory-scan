@@ -9,6 +9,3 @@ ignores:
   - .claude
   # OpenSpec's own artifacts start at `## Why` by the tool's convention.
   - "openspec/**"
-  # Vale's downloaded style packages: somebody else's docs.
-  - "styles/Google/**"
-  - "styles/proselint/**"
