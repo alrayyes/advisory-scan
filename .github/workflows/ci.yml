@@ -42,7 +42,7 @@ jobs:
           prose=false code=false audit=false
           while IFS= read -r path; do
             case "$path" in
-              *.md | styles/* | .vale.ini | .ltex.json | scripts/lint-vale.sh | scripts/lint-ltex.sh) prose=true ;;
+              *.md | styles/* | .vale.ini | .ltex.json | scripts/lint-vale.sh | scripts/vale.sh | .github/vale/* | scripts/lint-ltex.sh) prose=true ;;
             esac
             # The tests read everything under scripts/ and tests/.
             case "$path" in

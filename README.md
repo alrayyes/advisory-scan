@@ -293,8 +293,8 @@ CI runs the tests under kcov and puts line coverage in the job summary. Its
 `audit` job runs this action, from the pull request's own head, against
 the repo's tooling lockfile.
 
-Run `scripts/lint-vale.sh` once with no arguments on a fresh clone to fetch
-the Vale styles. `CONTRIBUTING.md` has the rest.
+The prose checks run from container images, so they need Docker.
+`CONTRIBUTING.md` has the rest.
 
 ## Licence
 
