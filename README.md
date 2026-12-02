@@ -293,7 +293,7 @@ CI runs the tests under kcov and puts line coverage in the job summary. Its
 `audit` job runs this action, from the pull request's own head, against
 the repo's tooling lockfile.
 
-Shellcheck, actionlint and the prose checks run from pinned container images,
+The `shellcheck`, `actionlint` and prose checks run from pinned container images,
 so they need Docker.
 `CONTRIBUTING.md` has the rest.
 
