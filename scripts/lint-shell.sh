@@ -10,4 +10,4 @@ mapfile -t files < <(git ls-files '*.sh' '*.bash' '*.bats')
 if [ "${#files[@]}" -eq 0 ]; then
   exit 0
 fi
-shellcheck -x "${files[@]}"
+./scripts/hook-tool.sh shellcheck -x "${files[@]}"

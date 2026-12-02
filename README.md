@@ -278,8 +278,8 @@ line.
 The logic is bash in `scripts/`, tested with
 [bats-core](https://github.com/bats-core/bats-core) under `tests/`. The
 checks live in `lefthook.yml` and `.github/workflows/ci.yml`, which run the
-same commands. You need [bun](https://bun.sh), bats 1.5 or newer,
-shellcheck, actionlint, curl, jq and python3 on your `PATH`. The scan-mode
+same commands. You need [bun](https://bun.sh), bats 1.5 or newer, curl, jq and
+python3 on your `PATH`, and Docker for shellcheck and actionlint. The scan-mode
 tests run against `tests/fake_forge.py`, a fake issues API that records
 every request, so they need no network and no token.
 
@@ -293,7 +293,8 @@ CI runs the tests under kcov and puts line coverage in the job summary. Its
 `audit` job runs this action, from the pull request's own head, against
 the repo's tooling lockfile.
 
-The prose checks run from container images, so they need Docker.
+The `shellcheck`, `actionlint` and prose checks run from pinned container images,
+so they need Docker.
 `CONTRIBUTING.md` has the rest.
 
 ## Licence

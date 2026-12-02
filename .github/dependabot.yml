@@ -47,10 +47,15 @@ updates:
   #       patterns: ["*"]
   #       update-types: [major]
 
-  # The stub Dockerfile that pins Vale for scripts/vale.sh. ci: because it
-  # changes the pipeline, not what ships.
+  # The stub Dockerfiles that pin the images the hooks and CI run, because
+  # Dependabot reads Dockerfiles and not a script. ci: because it changes the
+  # pipeline, not what ships.
   - package-ecosystem: docker
-    directory: /.github/vale
+    directories:
+      - /.github/vale
+      - /.github/ltex
+      - /.github/shellcheck
+      - /.github/actionlint
     schedule:
       interval: weekly
       day: monday
@@ -62,9 +67,9 @@ updates:
     # A group, even of one, keeps a bump on Dependabot's lowercase group-title
     # template, which commitlint accepts.
     groups:
-      vale:
+      hook-tools:
         patterns: ["*"]
         update-types: [minor, patch]
-      vale-major:
+      hook-tools-major:
         patterns: ["*"]
         update-types: [major]

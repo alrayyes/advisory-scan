@@ -10,9 +10,10 @@ no roadmap beyond what the maintainer needs.
   `package.json` just pins those tools like everything else.
 - [lefthook](https://github.com/evilmartians/lefthook) for git hooks, which
   `bun install --frozen-lockfile` wires up.
-- [shellcheck](https://www.shellcheck.net/) and
+- Docker. [shellcheck](https://www.shellcheck.net/) and
   [actionlint](https://github.com/rhysd/actionlint) lint the scripts and the
-  action and workflow YAML.
+  action and workflow YAML, and `scripts/hook-tool.sh` runs both, in hooks and
+  CI, from the images `.github/shellcheck` and `.github/actionlint` pin.
 
 ## Git hooks
 
@@ -20,13 +21,15 @@ no roadmap beyond what the maintainer needs.
 files and makes no network fetch. Prettier writes only to staged files and
 restages them.
 
-`pre-push` runs the whole-tree checks in check mode: shellcheck, actionlint, bats,
+`pre-push` runs the whole-tree checks in check mode: `shellcheck`, `actionlint`, bats,
 prettier, markdownlint, Vale and the grammar check. CI runs the same checks.
 
 `scripts/vale.sh` runs Vale under Docker from a
 [container image](https://github.com/alrayyes/vale) that carries its style
 packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
-Dependabot bumps it there.
+Dependabot bumps it there. The grammar check works the same way:
+`scripts/lint-ltex.sh` runs the `ltex-cli-plus` image that `.github/ltex/Dockerfile`
+pins. Nothing is downloaded, and without Docker the hook fails and says so.
 
 ## Commits
 

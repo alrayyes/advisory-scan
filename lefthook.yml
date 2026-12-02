@@ -14,7 +14,7 @@ pre-commit:
   jobs:
     - name: shellcheck
       glob: "{scripts,tests}/**/*.{sh,bash,bats}"
-      run: shellcheck -x {staged_files}
+      run: ./scripts/hook-tool.sh shellcheck -x {staged_files}
 
     - name: prettier
       glob: "*.{md,yml,yaml}"
@@ -51,8 +51,14 @@ pre-push:
       run: ./scripts/lint-shell.sh
 
     - name: actionlint
-      run: actionlint
+      run: ./scripts/hook-tool.sh actionlint
 
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh
+
+    # Stays on the host: the tests run the scripts against the host's own bash,
+    # curl, jq and python3, which the official bats/bats image doesn't carry,
+    # and CI traces them with kcov. No maintained image has both.
     - name: bats
       run: bats tests/
 

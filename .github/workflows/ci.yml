@@ -42,11 +42,11 @@ jobs:
           prose=false code=false audit=false
           while IFS= read -r path; do
             case "$path" in
-              *.md | styles/* | .vale.ini | .ltex.json | scripts/lint-vale.sh | scripts/vale.sh | .github/vale/* | scripts/lint-ltex.sh) prose=true ;;
+              *.md | styles/* | .vale.ini | .ltex.json | scripts/lint-vale.sh | scripts/vale.sh | .github/vale/* | scripts/lint-ltex.sh | .github/ltex/*) prose=true ;;
             esac
             # The tests read everything under scripts/ and tests/.
             case "$path" in
-              action.yml | scripts/* | tests/* | .shellcheckrc) code=true ;;
+              action.yml | scripts/* | tests/* | .shellcheckrc | .github/shellcheck/* | .github/actionlint/*) code=true ;;
             esac
             # The audit job runs the action on this repo's own lockfile, so
             # it's the dependency check and the action's live test at once.
@@ -88,10 +88,11 @@ jobs:
       - run: bun run format:check
       - run: bun run lint:md
       - run: ./scripts/lint-shell.sh
+      # The image .github/actionlint pins, as the pre-push hook runs it.
       - name: actionlint
-        uses: docker://rhysd/actionlint@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 # 1.7.7
-        with:
-          args: -color
+        run: ./scripts/hook-tool.sh actionlint -color
+      - name: hook-tool
+        run: ./scripts/test-hook-tool.sh
 
   # ubuntu-22.04, not 24.04: kcov isn't packaged for 24.04 (hush-hush-action
   # found the same). Coverage is for visibility, in the job summary, not a
@@ -227,9 +228,6 @@ jobs:
     if: needs.changes.outputs.prose == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    container:
-      image: ghcr.io/alrayyes/ltex-cli-plus:18.7.0@sha256:00c30809802234d6c43b0ce0b295075bd0aff9c576aaba57433bc8baf314398c
-      options: --entrypoint ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: ./scripts/lint-ltex.sh
