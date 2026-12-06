@@ -16,12 +16,12 @@ pre-commit:
       glob: "{scripts,tests}/**/*.{sh,bash,bats}"
       run: ./scripts/hook-tool.sh shellcheck -x {staged_files}
 
-    - name: prettier
+    - name: biome
       glob: "*.{md,yml,yaml}"
       exclude:
         - ".claude/**"
         - "openspec/**"
-      run: bunx prettier --write {staged_files}
+      run: bunx biome format --write {staged_files}
       stage_fixed: true
 
     - name: markdownlint
@@ -62,7 +62,7 @@ pre-push:
     - name: bats
       run: bats tests/
 
-    - name: prettier
+    - name: biome
       run: bun run format:check
 
     - name: markdownlint

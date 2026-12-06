@@ -6,7 +6,7 @@ no roadmap beyond what the maintainer needs.
 ## Toolchain
 
 - [bun](https://bun.sh) for the JavaScript-side tooling (commitlint,
-  markdownlint, prettier). Nothing here is a JavaScript project;
+  markdownlint, biome). Nothing here is a JavaScript project;
   `package.json` just pins those tools like everything else.
 - [lefthook](https://github.com/evilmartians/lefthook) for git hooks, which
   `bun install --frozen-lockfile` wires up.
@@ -18,11 +18,11 @@ no roadmap beyond what the maintainer needs.
 ## Git hooks
 
 `pre-commit` judges only what the commit contains: each job takes the staged
-files and makes no network fetch. Prettier writes only to staged files and
+files and makes no network fetch. Biome writes only to staged files and
 restages them.
 
 `pre-push` runs the whole-tree checks in check mode: `shellcheck`, `actionlint`, bats,
-prettier, markdownlint, Vale and the grammar check. CI runs the same checks.
+biome, markdownlint, Vale and the grammar check. CI runs the same checks.
 
 `scripts/vale.sh` runs Vale under Docker from a
 [container image](https://github.com/alrayyes/vale) that carries its style

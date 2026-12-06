@@ -1,5 +1,5 @@
 # Nothing here ships JavaScript. package.json only pins the lint tooling
-# (commitlint, markdownlint, prettier), so its updates are chore:, and the
+# (commitlint, markdownlint, biome), so its updates are chore:, and the
 # action's own pins in workflows are ci:.
 version: 2
 
