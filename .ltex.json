@@ -34,7 +34,8 @@
         "PREPOSITION_VERB",
         "A_INFINITIVE",
         "UH_UH_COMMA",
-        "ID_CASING"
+        "ID_CASING",
+        "DATE_NEW_YEAR"
       ]
     }
   }
